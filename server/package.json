@@ -1,0 +1,20 @@
+{
+  "name": "node_class4_260227",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.1.29",
+    "@langchain/ollama": "^1.2.5",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "langchain": "^1.2.28",
+    "morgan": "^1.10.1"
+  }
+}

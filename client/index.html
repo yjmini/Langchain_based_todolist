@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>TacOS - Tactical Control System</title>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      
+      <div class="panel chat-container">
+        <div class="panel-header">
+          <span class="status-dot"></span>
+          SYSTEM_CHAT_INTERFACE
+        </div>
+        <div class="chat-history" id="chat-history">
+          <div class="message bot">시스템이 온라인 상태입니다. 명령을 대기 중입니다.</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="user-input" placeholder="터미널 명령 입력..." autocomplete="off" />
+          <button id="send-btn">EXECUTE</button>
+        </div>
+      </div>
+
+      <div class="panel todo-container">
+        <div class="panel-header">
+          <span class="status-dot"></span>
+          ACTIVE_TASKS & SCHEDULE
+        </div>
+        <ul class="todo-list" id="todo-list">
+          </ul>
+      </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.5/dist/axios.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

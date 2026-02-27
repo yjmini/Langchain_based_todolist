@@ -1,0 +1,223 @@
+/* 하이테크 다크 테마 기반 */
+body {
+  font-family: 'Consolas', 'Courier New', monospace; /* 터미널 느낌의 폰트 */
+  background-color: #0d1117; /* 깊은 어두운 배경 */
+  color: #c9d1d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.app-wrapper {
+  display: flex;
+  gap: 25px;
+  max-width: 1000px;
+  width: 100%;
+  padding: 20px;
+}
+
+/* 공통 패널 스타일 */
+.panel {
+  flex: 1;
+  height: 650px;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.panel-header {
+  background-color: #21262d;
+  color: #58a6ff; /* 사이버틱한 블루 */
+  padding: 15px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-bottom: 1px solid #30363d;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #3fb950; /* 작동 중을 나타내는 그린 */
+  border-radius: 50%;
+  box-shadow: 0 0 8px #3fb950;
+}
+
+/* --- 챗봇 영역 --- */
+.chat-history {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.message.user {
+  align-self: flex-end;
+  background-color: #1f6feb;
+  color: #ffffff;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background-color: #21262d;
+  border-left: 3px solid #58a6ff;
+  color: #c9d1d9;
+}
+
+.chat-input-area {
+  display: flex;
+  padding: 15px;
+  background-color: #0d1117;
+  border-top: 1px solid #30363d;
+}
+
+#user-input {
+  flex: 1;
+  background-color: #0d1117;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  padding: 12px;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+}
+
+#user-input:focus {
+  border-color: #58a6ff;
+}
+
+#send-btn {
+  margin-left: 10px;
+  padding: 0 20px;
+  background-color: #238636;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+#send-btn:hover {
+  background-color: #2ea043;
+}
+
+/* --- To-Do 영역 --- */
+.todo-list {
+  list-style: none;
+  padding: 15px;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.todo-item {
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+/* 할 일 메인 타이틀 (클릭 가능 영역) */
+.todo-main {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.todo-main:hover {
+  background-color: #30363d;
+}
+
+.todo-id {
+  color: #ff7b72; /* 포인트 컬러 (오렌지/레드) */
+  font-weight: bold;
+  margin-right: 15px;
+}
+
+.todo-text {
+  flex: 1;
+}
+
+/* 세부 일정 (숨겨져 있다가 클릭 시 나타남) */
+.todo-details {
+  background-color: #0d1117;
+  border-top: 1px dashed #30363d;
+  padding: 15px;
+  display: none; /* 기본적으로 숨김 */
+}
+
+.todo-details ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #8b949e;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* --- 체크박스 및 완료 상태 스타일 --- */
+.todo-checkbox {
+  margin-right: 15px;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #3fb950; /* 체크 시 시스템 가동(녹색) 테마 */
+}
+
+/* 항목이 완료(completed) 클래스를 가졌을 때의 스타일 */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #8b949e; /* 비활성화된 느낌의 어두운 회색 */
+  font-style: italic;
+}
+
+.todo-item.completed .todo-id {
+  color: #8b949e; /* ID 색상도 함께 톤다운 */
+}
+
+/* 완료된 항목의 메인 영역 배경색 살짝 어둡게 */
+.todo-item.completed .todo-main {
+  background-color: #161b22;
+}
+
+/* --- 삭제 버튼 스타일 --- */
+.todo-delete-btn {
+  background-color: transparent;
+  border: 1px solid #f85149; /* 경고를 나타내는 붉은색 */
+  color: #f85149;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-left: 10px;
+  transition: all 0.2s;
+}
+
+.todo-delete-btn:hover {
+  background-color: #f85149;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(248, 81, 73, 0.5);
+}
